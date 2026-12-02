@@ -22,9 +22,9 @@ table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}td,t
 a{color:var(--accent)}details{margin-top:16px}footer{margin-top:30px;color:var(--fg-dim);font-size:13px}
 #hero{position:relative;height:100vh;min-height:540px;background:radial-gradient(ellipse at 50% 40%,#151c33 0%,#0a0a12 78%);overflow:hidden;color:#e8e8f0}
 #hero #g3{position:absolute!important;inset:0;height:auto!important;border:0!important;border-radius:0!important;margin:0!important}
-#hero .hcap{position:absolute;left:28px;top:22px;z-index:3;max-width:min(560px,80vw);pointer-events:none;animation:hup .9s ease-out both}
-#hero h2{font-size:clamp(34px,5vw,64px);font-weight:300;letter-spacing:-.02em;margin:0;color:#fff;line-height:1.05}
-#hero .hsub{font-size:clamp(14px,1.4vw,17px);color:#b8bccc;margin:8px 0 0}
+#hero .hcap{position:absolute;left:28px;top:22px;z-index:3;max-width:min(760px,calc(100vw - 250px));pointer-events:none;animation:hup .9s ease-out both}
+#hero h2{font-size:clamp(20px,5.6vw,42px);font-weight:300;letter-spacing:-.02em;margin:0;color:#fff;line-height:1.05;white-space:nowrap}
+#hero .hsub{font-size:clamp(13px,1.2vw,15px);color:#b8bccc;margin:8px 0 0;line-height:1.4}
 #hero #qans{color:#cfd3e0;margin-top:10px;font-size:13.5px;pointer-events:auto}#hero #qans b{color:#fff}
 #hero #hq{position:absolute;left:24px;bottom:46px;z-index:3;max-width:calc(100vw - 310px);animation:hup .9s .4s ease-out both}
 #hero #qbar{margin:0;background:rgba(18,24,42,.78);border:1px solid #2a3150;border-radius:16px;padding:6px 8px;backdrop-filter:blur(6px);flex-wrap:wrap}
@@ -42,7 +42,7 @@ a{color:var(--accent)}details{margin-top:16px}footer{margin-top:30px;color:var(-
 @media (prefers-reduced-motion:reduce){#hero *,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 details.how{margin:12px 0}details.how>summary{list-style:none;cursor:pointer;display:block;background:#fff1e4;border:2px solid #e85d04;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15.5px;color:#16213e;line-height:1.45}details.how>summary::-webkit-details-marker{display:none}details.how>summary:hover{background:#ffe2c8}details.how>summary::after{content:"  ▼ 눌러서 펼치기";color:#e85d04;white-space:nowrap}html[lang=en] details.how>summary::after{content:"  ▼ click to open"}details.how[open]>summary::after{content:"  ▲ 접기"}html[lang=en] details.how[open]>summary::after{content:"  ▲ close"}details.how[open]>summary{margin-bottom:8px}
 </style></head><body><section id="hero">
-<div class="hcap"><h2>Evidence-Linked Materials Map</h2><div class="hsub">From MXene to neighbouring materials — every value linked to its source sentence. Click a dot to see it.</div></div>
+<div class="hcap"><h2>Evidence-Linked Materials Map</h2><div class="hsub">Measured values from papers on MXene, graphene, TMD, phosphorene, MOF and COF — each linked to its source sentence</div></div>
 <a class="hmap" href="#map">View the map ↓</a>
 <div id="htour" aria-live="polite"></div><div id="hq"></div>
 <a id="hisle" href="explore.html" title="Explore mode — periodic-table island in 3D"><iframe src="explore.html?hero=1" title="MXene periodic-table island in 3D" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span>🏝 Explore mode — periodic-table island ↗</span></a>
@@ -1644,7 +1644,8 @@ if(fb&&fv&&window.GX&&GX.RW){
 #fsMenu .m{display:none;position:absolute;right:0;top:44px;background:#14182a;border:1px solid #39405c;border-radius:10px;padding:8px;min-width:240px}
 #fsMenu.on .m{display:block}#fsMenu .m a{border:0!important;background:none!important;box-shadow:none!important}#fsMenu .m a{display:block;padding:7px 10px;color:#e8e8f0;text-decoration:none;border-radius:6px}#fsMenu .m a:hover{background:#232a45}
 .fsHide{display:none!important}
-#hero .hcap .hsub{display:none}
+#hero .hcap .hsub{display:block}
+@media (max-width:640px){#hero .hcap{top:58px;max-width:calc(100vw - 32px)}}
 @media (max-width:640px){#fsOpen{left:12px;top:84px}#fsA .diff{display:none}#fsA{left:12px;top:84px;width:calc(100vw - 24px);padding:12px 14px;font-size:14px}#fsA .def{font-size:15px}#fsA .nums b{font-size:20px}#fsMenu{right:12px;top:16px}}
 </style>
 <script>
@@ -1685,7 +1686,7 @@ const hideHow=()=>{const g=document.getElementById('howbg');if(g&&!window.__fsAs
 addEventListener('pointerdown',()=>{window.__fsAsked=1},{once:true,capture:true});/* 사람이 먼저 누르면 늦은 닫기가 그 창을 닫지 않게 */setTimeout(hideHow,50);setTimeout(hideHow,600);setTimeout(hideHow,1500);
 document.getElementById('fsStart').onclick=()=>{window.__fsAsked=1;const h=document.getElementById('howbtn')||hero.querySelector('.howchip');if(h)h.click()};
 /* 물질 단추 줄(gxbar)이 카드에 가려지지 않게 카드 바로 밑으로 */
-const place=()=>{const g=document.getElementById('gxbar');if(!g)return;const hr=hero.getBoundingClientRect(),cr=(card.classList.contains('fsHide')?re_:card).getBoundingClientRect();g.style.position='absolute';g.style.left=(cr.left-hr.left)+'px';g.style.top=(cr.bottom-hr.top+10)+'px';g.style.right='auto';g.style.bottom='auto';g.style.transform='none';g.style.maxWidth=Math.max(cr.width,520)+'px';if(g.parentElement!==hero)hero.append(g)};
+const place=()=>{const cap0=hero.querySelector('.hcap');if(cap0){/* 12/2: 제목+설명 줄 높이가 바뀌어도 단추·카드가 그 밑에 오게(겹침 고침) */const t0=(cap0.getBoundingClientRect().bottom-hero.getBoundingClientRect().top+12)+'px';re_.style.top=t0;card.style.top=t0}const g=document.getElementById('gxbar');if(!g)return;const hr=hero.getBoundingClientRect(),cr=(card.classList.contains('fsHide')?re_:card).getBoundingClientRect();g.style.position='absolute';g.style.left=(cr.left-hr.left)+'px';g.style.top=(cr.bottom-hr.top+10)+'px';g.style.right='auto';g.style.bottom='auto';g.style.transform='none';g.style.maxWidth=Math.max(cr.width,520)+'px';if(g.parentElement!==hero)hero.append(g)};
 window.__fsPlace=place;[100,800,2000].forEach(ms=>setTimeout(place,ms));addEventListener('resize',place);
 }catch(e){console.error('fsA',e)}})();
 </script>
