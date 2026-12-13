@@ -179,13 +179,14 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </dl></div>
 </div>
 <section id="method-box" style="margin:28px 0;padding:18px 20px;border:1px solid var(--line,#d8d2c4);border-left:4px solid #b5651d;border-radius:8px">
-<h2 style="margin-top:0">What we check, how — and the limits (as of 1 Nov 2026)</h2>
+<h2 style="margin-top:0">What we check, how — and the limits (as of 1 Nov 2026 · item 6 = 13 Dec)</h2>
 <ol>
 <li><b>Every value carries its source sentence</b>, and we check character by character that the number is really in it.</li>
 <li><b>Two different AI judges</b> compare each value with the source separately. Only values both accept reach the map.</li>
 <li>In every round <b>about 100 rows are read against the source one by one by our operating AI (a separate step from the judges)</b> — this is not expert checking. Rows found wrong there are removed from the map (until 24 Oct some were not; 85 rows were removed).</li>
 <li><b>Numbers are checked against each other</b> — values above the known record are marked «needs checking», and values with the wrong basis (per area vs per mass) are removed.</li>
 <li>A <b>fixed test set</b> measures the judging step itself. Correct values accepted: 97–100%. Values that were actually wrong and caught at the judging step: low (MXene 2/35 · MOF 13/40 · COF 7/30) — such values were removed by steps 3–4, and we are improving the judging step.</li>
+<li><b>We re-measure the whole map</b> (13 Dec) — 300 rows drawn at random from the public map (50 per material family) were all checked against the source by one AI, and 121 were re-read by another AI that did not see its answers. Rows that disagree with the source, weighted by map size: <b>16.8%</b> (95% interval 11.7–22.2%). No row had a number that is absent from the source — every error is a value attached to the wrong sample, condition or property. Details at the end of Chapter 6.</li>
 </ol>
 <p><b>A specialist's rules</b>: a researcher in the field answered six rule questions such as «what to do when a value looks too high» (31 October). These are <b>rules</b>, not checks of individual values. Following them, 12 capacitance values above 3,500 F/g were kept and only marked «⚠», and «mass loading on the electrode» was named as the first thing to look at when comparing capacitance.</p>
 <p><b>Limits</b>: <b>no value has been checked by a domain expert yet</b>. The test answer key is checked against the source, not judged by an expert. Only open-access papers are used. Comparisons with outside data so far: 8 papers shared with a public MOF dataset (BET values matched for all 8), and one hand-made alloy answer key (LitXAlloy, 19 papers) — 66 of our 67 yield-strength values matched (a different field, and that key was also AI-checked). If you see a wrong value, tell us and we will fix it.</p>
@@ -686,6 +687,17 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <li>Without lowering the criteria, the transcription was redone in a new round. Passed on the fourth (● 70 · ◐ 12 · ✕ 1 / 85 rows).</li>
 <li>We do not change criteria after seeing the results. When changing them, we save them anew before scoring and measure again.</li>
 </ul></div>
+<h3 id="ch5-e">Re-measuring the whole map — 13 December</h3>
+<p>Re-reading 20 passed rows per round shows the errors of <i>that round</i>. Nobody had measured the chance that a value picked at random from <b>the whole map as it is published now</b> — many rounds, plus later fixes and removals — disagrees with its source. So we measured it for the first time. The sampling, the judging rules and the thresholds for naming a result were fixed and saved <b>before</b> looking at any result.</p>
+<ul>
+<li><b>Sample</b>: 50 rows per material family (MXene · graphene · MOF · COF · TMD · black phosphorus) · random with a fixed seed · the source was found for all 300 rows (undecidable 0).</li>
+<li><b>Reading order</b>: one AI checked all 300 rows against the source → another AI that did not see those answers re-read every row called “wrong” plus 60 random rows called “correct” → the 34 rows where the two disagreed were settled by reopening the source. No domain expert has checked them.</li>
+<li><b>Result</b> (strict = the rules fixed in advance): MXene 21/50 · black phosphorus 17/50 · graphene 5/50 · MOF 5/50 · TMD 3/50 · COF 1/50 → <b>16.8%</b> weighted by map size (95% interval 11.7–22.2%).</li>
+<li><b>Shape of the errors</b>: numbers absent from the source: 0. The 52 wrong rows: sample 22 · condition 17 · property definition 10 · sign 2 · inequality 1 · unit 1. All 21 MXene errors were composite values labelled only with the MXene they contain.</li>
+<li><b>Three bugs the measurement exposed</b>: ① the code that sorts battery ions read the mass unit “mg” as magnesium “Mg” (1,150 rows) ② the code that sorts electrolytes into acid/alkaline/neutral read choline chloride (ChCl) as HCl and sodium perchlorate (NaClO₄) as NaCl (552 rows) ③ a column holding full-cell values was called “anode capacity”. All three are fixed; for each, a test that failed on the old code was written first. In the sample the fixed labels matched what the two judges had read from the sources, 14/14.</li>
+<li><b>Display changes</b>: MXene points now show what they are mixed with next to the value (2,767 composite points). Sampled rows still wrong after the fixes were removed (12) or marked ✕ (4).</li>
+<li><b>Honestly</b>: counted with a lenient rule made after seeing the results (“correct if the screen shows the mixed-in material”) the rate would be 7.7%. That rule came after the results and favours us, so we do not use it as evidence. Plugging the fixes into the same judgments gives 13.4%, but <b>that is not a new measurement</b> — we will draw a new sample from the fixed map.</li>
+</ul>
 <aside class="notes"><h4>Notes</h4><ol>
 <li>Wiki key summary item 00 (conductivity G2 69% · EMI 56/63 · errors concentrated in fact fields and boundaries).</li>
 <li><code>RESULT-P7-dspacing-2026-10-09.md</code> “one line” · “what is ✕” (● 166/367 = 45.2% · of Codex's 151 ✕, 142 were in the state field · value-side errors 2.2%).</li>
